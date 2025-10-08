@@ -1,8 +1,17 @@
 
+import {  startREPL } from "./repl.js";
+
 
 
 function main() {
-  console.log("Hello, world!");
+ 
+  // const readInput  = readline.createInterface({
+  //   input: process.stdin,
+  //   output: process.stdout,
+  //   prompt: "Legally Distinct Pokedex :> ",
+  // })
+  startREPL();
+  
 
 }
 
