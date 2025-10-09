@@ -1,33 +1,29 @@
-import readline from 'node:readline';
-import { getCommands } from './command_reg.js';
 
-export function startREPL() {
-    const readInput  = readline.createInterface({
-        input: process.stdin,
-        output: process.stdout,
-        prompt: "Legally Distinct Pokedex :> ",
-      })
-    readInput.prompt();
-    readInput.on('line', async (input: string) => {
+
+import { State } from './state.js';
+
+export function startREPL(stateObj: State) {    
+    stateObj.readLine.prompt()
+    stateObj.readLine.on('line', async (input: string) => {
         const words = cleanInput(input);
         if (words.length === 0) {
-            readInput.prompt();
+            stateObj.readLine.prompt();
             return;
         }
-
         const inputCmd = words[0];
-        const avlCommands = getCommands();
-        if (!avlCommands[inputCmd]){
+        const stateCmd = stateObj.avlCmds[inputCmd];
+        
+        if (!stateCmd){
             console.log("Unknown command,  try 'help'");
-            readInput.prompt();
+            stateObj.readLine.prompt();
             return;
         }
         try {
-            avlCommands[inputCmd].callback(avlCommands);     
+            stateCmd.callback(stateObj);     
         } catch (error) {
             console.log(error);
         };
-        readInput.prompt();
+        stateObj.readLine.prompt();
     });
 };
 
