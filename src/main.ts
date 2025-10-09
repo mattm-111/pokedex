@@ -1,11 +1,12 @@
 import { initState } from "./state.js";
 import {  startREPL } from "./repl.js";
+import { PokeAPI, ShallowLocations } from "./pokeapi.js";
 
 
 
-function main() {
-  const stateObj = initState();
-  startREPL(stateObj);
-}
+async function main() {
+  const stateObj =  initState();
+  await startREPL(stateObj);
 
+  }
 main();

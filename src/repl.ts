@@ -2,7 +2,7 @@
 
 import { State } from './state.js';
 
-export function startREPL(stateObj: State) {    
+export async function startREPL(stateObj: State) {    
     stateObj.readLine.prompt()
     stateObj.readLine.on('line', async (input: string) => {
         const words = cleanInput(input);
@@ -19,7 +19,7 @@ export function startREPL(stateObj: State) {
             return;
         }
         try {
-            stateCmd.callback(stateObj);     
+            await stateCmd.callback(stateObj);     
         } catch (error) {
             console.log(error);
         };

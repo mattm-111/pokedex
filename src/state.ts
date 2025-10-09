@@ -1,18 +1,22 @@
 import { createInterface, type Interface } from "readline";
 import readline from 'node:readline';
 import { getCommands } from "./command_reg.js";
+import { PokeAPI } from "./pokeapi.js";
 
 
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => void;
+  callback: (state: State) => Promise<void>
 };
 
 
 export type State = {
     readLine: Interface;
     avlCmds: Record<string, CLICommand>;
+    pokeObj: PokeAPI;
+    nextLocationsURL: string;
+    prevLocationsURL: string;
 };
 
 
@@ -25,7 +29,11 @@ export function initState(): State{
     const cmdReg = getCommands();
     const stateObj = {
         readLine: readInput, 
-        avlCmds: cmdReg
+        avlCmds: cmdReg,
+        pokeObj: new PokeAPI(),
+        nextLocationsURL: "",
+        prevLocationsURL: "",
+
     };
     return stateObj;
 }
