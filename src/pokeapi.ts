@@ -3,12 +3,16 @@ import { Cache, CacheEntry } from "./pokecache.js";
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
 
-  private cacheObj = new Cache (10000)
+  private cacheObj = new Cache (60000)
 
     
   
 
   constructor() {}
+
+  async showCache() {
+    this.cacheObj.showCache();
+  }
 
   async fetchLocations(pageURL?: string | null): Promise<ShallowLocations> {
     const theURL = pageURL || `${PokeAPI.baseURL}/location-area?offset=0&&limit=20`;
@@ -45,6 +49,8 @@ export class PokeAPI {
 //   }
 // }
 
+
+
 export type ShallowLocations = {
   results: {name: string, url: string}[];
   next: string;
@@ -54,3 +60,5 @@ export type ShallowLocations = {
 // export type Location = {
 //   // add properties here
 // };
+
+

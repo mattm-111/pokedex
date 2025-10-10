@@ -1,6 +1,7 @@
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import { commandMap, commandMapb } from "./command_map.js";
+import { commandShowCached } from "./command_cache.js";
 
 import { CLICommand } from "./state.js";
 
@@ -25,6 +26,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "mapb",
       description: "list previous batch of locations",
       callback: commandMapb,
+    },
+    show_cache: {
+      name: "show_cache",
+      description: "Shows cached objects",
+      callback: commandShowCached,
     }
   };
 }

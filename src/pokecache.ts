@@ -31,7 +31,6 @@ export class Cache {
 
     showCache<T>(){
         console.log(this.#cache)
-
     }
 
     
