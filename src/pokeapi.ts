@@ -3,11 +3,7 @@ import { Cache, CacheEntry } from "./pokecache.js";
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
 
-  private cacheObj = new Cache (
-    new Map<string, CacheEntry<any>>,
-    undefined,
-    5000,
-  )
+  private cacheObj = new Cache (10000)
 
     
   
@@ -16,8 +12,7 @@ export class PokeAPI {
 
   async fetchLocations(pageURL?: string | null): Promise<ShallowLocations> {
     const theURL = pageURL || `${PokeAPI.baseURL}/location-area?offset=0&&limit=20`;
-    this.cacheObj.forDebug();  //for debug del me
-
+    
     if (this.cacheObj.ret(theURL)){
       console.log("using cached data");
       return this.cacheObj.ret(theURL) as ShallowLocations;

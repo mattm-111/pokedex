@@ -10,15 +10,11 @@ export type CacheEntry<T> = {
 export class Cache {
     #cache = new Map<string, CacheEntry<any>>();
     #reapIntervalId: NodeJS.Timeout | undefined = undefined;
-    #interval: number;
+    #interval: number
 
-    constructor(
-            cache: Map<string, CacheEntry<any>>,
-            reapIntervalId: NodeJS.Timeout | undefined,
-            interval: number){
-        this.#cache = cache;
-        this.#reapIntervalId = reapIntervalId
+    constructor(interval: number){
         this.#interval = interval
+        this.#startReapLoop();
     };
 
 
@@ -33,23 +29,36 @@ export class Cache {
             return (!obj) ? undefined : obj.val;
     }
 
-    forDebug<T>(){
+    showCache<T>(){
         console.log(this.#cache)
 
     }
 
     
-
-
     #reap(){
-
-
+        const keysToPurge = []
+        for (const [key, value] of this.#cache.entries()) {
+            if (value.createdAt < (Date.now() - this.#interval)){
+                keysToPurge.push(key);
+            }
+        }
+        for (const key of keysToPurge) {
+            this.#cache.delete(key);
+        }
     }
 
 
     #startReapLoop(){
+        this.#reapIntervalId = setInterval(() => this.#reap(), this.#interval);
 
     }
+
+    stopReapLoop(){
+        clearInterval(this.#reapIntervalId);
+        this.#reapIntervalId = undefined;
+    }
+
+
 
 
 }
