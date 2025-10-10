@@ -42,13 +42,38 @@ export class PokeAPI {
       }
     }
   }
+
+
+
+  async fetchLocation(locationName: string): Promise<Location> {
+    const theURL = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    const cachedData = this.cacheObj.ret<Location>(theURL);
+    if (cachedData){
+      console.log("using cached data");
+      return cachedData;
+    }
+     
+    else {
+
+      try {
+        const resp = await fetch(theURL);
+
+        if (!resp.ok){
+          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText} - ${theURL}`);
+        }
+
+        const data: Location = await resp.json();
+        this.cacheObj.add(theURL, data);
+        return data;
+
+      } catch (err) {
+        throw new Error(
+          `Error fetching locations: ${err as Error}`
+        )
+      }
+    }
+  }
 }
-
-
-//   async fetchLocation(locationName: string): Promise<Location> {
-//     // implement this
-//   }
-// }
 
 
 
@@ -58,8 +83,58 @@ export type ShallowLocations = {
   previous: string;
 };
 
-// export type Location = {
-//   // add properties here
-// };
+export type Location = {
+  encounter_method_rates: {
+    encounter_method: {
+      name: string;
+      url: string;
+    };
+    version_details: {
+      rate: number;
+      version: {
+        name: string;
+        url: string;
+      };
+    }[];
+  }[];
+  game_index: number;
+  id: number;
+  location: {
+    name: string;
+    url: string;
+  };
+  name: string;
+  names: {
+    language: {
+      name: string;
+      url: string;
+    };
+    name: string;
+  }[];
+  pokemon_encounters: {
+    pokemon: {
+      name: string;
+      url: string;
+    };
+    version_details: {
+      encounter_details: {
+        chance: number;
+        condition_values: any[];
+        max_level: number;
+        method: {
+          name: string;
+          url: string;
+        };
+        min_level: number;
+      }[];
+      max_chance: number;
+      version: {
+        name: string;
+        url: string;
+      };
+    }[];
+  }[];
+};
+
 
 

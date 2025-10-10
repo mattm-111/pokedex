@@ -11,7 +11,11 @@ export async function startREPL(stateObj: State) {
             return;
         }
         const inputCmd = words[0];
+        const stateArgs = words.slice(1);
+
         const stateCmd = stateObj.avlCmds[inputCmd];
+        
+
         
         if (!stateCmd){
             console.log("Unknown command,  try 'help'");
@@ -19,7 +23,8 @@ export async function startREPL(stateObj: State) {
             return;
         }
         try {
-            await stateCmd.callback(stateObj);     
+            (words.length === 2) ? await stateCmd.callback(stateObj, ...stateArgs) : await stateCmd.callback(stateObj);
+                 
         } catch (error) {
             console.log(error);
         };
