@@ -20,7 +20,7 @@ export type State = {
 };
 
 
-export function initState(): State{
+export function initState(cacheInterval: number): State{
     const readInput  = readline.createInterface({
         input: process.stdin,
         output: process.stdout,
@@ -30,7 +30,7 @@ export function initState(): State{
     const stateObj = {
         readLine: readInput, 
         avlCmds: cmdReg,
-        pokeObj: new PokeAPI(),
+        pokeObj: new PokeAPI(cacheInterval),
         nextLocationsURL: "",
         prevLocationsURL: "",
 

@@ -2,13 +2,14 @@ import { Cache, CacheEntry } from "./pokecache.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
+  private cacheObj: Cache;
+  constructor(cacheInterval:number) {
+    this.cacheObj = new Cache(cacheInterval);
+  }
 
-  private cacheObj = new Cache (60000)
-
-    
-  
-
-  constructor() {}
+  closeCache() {
+    this.cacheObj.stopReapLoop();
+  }
 
   async showCache() {
     this.cacheObj.showCache();
@@ -16,10 +17,10 @@ export class PokeAPI {
 
   async fetchLocations(pageURL?: string | null): Promise<ShallowLocations> {
     const theURL = pageURL || `${PokeAPI.baseURL}/location-area?offset=0&&limit=20`;
-    
-    if (this.cacheObj.ret(theURL)){
+    const cachedData = this.cacheObj.ret<ShallowLocations>(theURL);
+    if (cachedData){
       console.log("using cached data");
-      return this.cacheObj.ret(theURL) as ShallowLocations;
+      return cachedData;
     }
      
     else {

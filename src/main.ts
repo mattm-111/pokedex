@@ -5,7 +5,7 @@ import { PokeAPI, ShallowLocations } from "./pokeapi.js";
 
 
 async function main() {
-  const stateObj =  initState();
+  const stateObj =  initState(60000);
   await startREPL(stateObj);
 
   }
