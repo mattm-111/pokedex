@@ -3,8 +3,10 @@ import { commandHelp } from "./command_help.js";
 import { commandMap, commandMapb } from "./command_map.js";
 import { commandShowCached } from "./command_cache.js";
 import { commandExplore } from "./command_explore.js";
+import { commandcheckDex, commandcheckMon } from "./command_dex.js"
 
 import { CLICommand } from "./state.js";
+import { commandCatch } from "./command_catch.js";
 
 export function getCommands(): Record<string, CLICommand> {
   return {
@@ -32,6 +34,21 @@ export function getCommands(): Record<string, CLICommand> {
       name: "explore",
       description: "explore an area and look for not pokemon!",
       callback: commandExplore,
+    },
+    catch: {
+      name: "catch",
+      description: "catch a Pokemon!",
+      callback: commandCatch,
+    },
+    dex: {
+      name: "dex",
+      description: "check the pokemon you have caught",
+      callback: commandcheckMon,
+    },
+    inspect: {
+      name: "inspect",
+      description: "inspect a pokemon you have caught",
+      callback: commandcheckDex,
     },
     show_cache: {
       name: "show_cache",

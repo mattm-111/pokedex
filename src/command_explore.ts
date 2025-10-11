@@ -17,6 +17,7 @@ export async function commandExplore(state: State, ...args: string[]){
         for (const [obj, value] of data.pokemon_encounters.entries()){
             console.log(value.pokemon.name);
         }
+        state.lastLocExplored = locationName;
   
     }
     catch (err){

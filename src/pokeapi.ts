@@ -1,4 +1,5 @@
 import { Cache, CacheEntry } from "./pokecache.js";
+import { Pokemon } from "./pokestore.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
@@ -73,9 +74,41 @@ export class PokeAPI {
       }
     }
   }
+
+
+  async fetchPokemon(pokeName: string){
+    const theURL = `${PokeAPI.baseURL}/pokemon/${pokeName}`;
+    const cachedData = this.cacheObj.ret<Pokemon>(theURL);
+    if (cachedData){
+      console.log("using cached data");
+      return cachedData;
+    }
+     
+    else {
+
+      try {
+        const resp = await fetch(theURL);
+
+        if (!resp.ok){
+          
+          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText} - ${theURL}`);
+        }
+
+        const data: Pokemon = await resp.json();
+        this.cacheObj.add(theURL, data);
+        return data;
+
+      } catch (err) {
+        throw new Error(
+          `Error fetching Pokemon: ${err as Error}`
+        )
+      }
+    }
+
+  }
+
+
 }
-
-
 
 export type ShallowLocations = {
   results: {name: string, url: string}[];
