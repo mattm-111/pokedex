@@ -20,7 +20,7 @@ export class PokeAPI {
     const theURL = pageURL || `${PokeAPI.baseURL}/location-area?offset=0&&limit=20`;
     const cachedData = this.cacheObj.ret<ShallowLocations>(theURL);
     if (cachedData){
-      console.log("using cached data");
+      //console.log("using cached data");
       return cachedData;
     }
      
@@ -30,7 +30,7 @@ export class PokeAPI {
         const resp = await fetch(theURL);
 
         if (!resp.ok){
-          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText}`);
+          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText}\n##########`);
         }
 
         const data: ShallowLocations = await resp.json();
@@ -38,7 +38,7 @@ export class PokeAPI {
         return data;
 
       } catch (err) {
-        console.log(`Error fetching locations: ${err}`)
+        console.log(`Error fetching locations: ${err}\n#########`)
         return {results: [], next: "", previous:""};
       }
     }
@@ -50,7 +50,7 @@ export class PokeAPI {
     const theURL = `${PokeAPI.baseURL}/location-area/${locationName}`;
     const cachedData = this.cacheObj.ret<Location>(theURL);
     if (cachedData){
-      console.log("using cached data");
+      //console.log("using cached data");
       return cachedData;
     }
      
@@ -60,7 +60,7 @@ export class PokeAPI {
         const resp = await fetch(theURL);
 
         if (!resp.ok){
-          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText} - ${theURL}`);
+          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText} - ${theURL}\n##########`);
         }
 
         const data: Location = await resp.json();
@@ -69,7 +69,7 @@ export class PokeAPI {
 
       } catch (err) {
         throw new Error(
-          `Error fetching locations: ${err as Error}`
+          `Error fetching locations: ${err as Error}\n###########`
         )
       }
     }
@@ -80,7 +80,7 @@ export class PokeAPI {
     const theURL = `${PokeAPI.baseURL}/pokemon/${pokeName}`;
     const cachedData = this.cacheObj.ret<Pokemon>(theURL);
     if (cachedData){
-      console.log("using cached data");
+      //console.log("using cached data");
       return cachedData;
     }
      
@@ -91,7 +91,7 @@ export class PokeAPI {
 
         if (!resp.ok){
           
-          throw new Error(`Error! Error! ${resp.status}, ${resp.statusText} - ${theURL}`);
+          throw new Error(`${resp.status}, ${resp.statusText} - ${theURL}`);
         }
 
         const data: Pokemon = await resp.json();
@@ -100,7 +100,7 @@ export class PokeAPI {
 
       } catch (err) {
         throw new Error(
-          `Error fetching Pokemon: ${err as Error}`
+          `Error fetching Pokemon: ${err as Error}\n##########`
         )
       }
     }

@@ -96,18 +96,33 @@ export class PokeStore{
             if (this.#myPC.get(name)){
             return this.#myPC.get(name)
             }
-
-            else{throw new Error("unable to fetch Pokemon")}
+            //else{console.log("unable to fetch Pokemon")}
     }
 
     listPoke(){
-        for (const mons of this.#myPC.keys()) {
-            console.log(`|--${mons}`);
+        if (this.#myPC.size !== 0){
+            for (const mons of this.#myPC.keys()) {
+                console.log(`|--${mons}`);
+            }
+        }
+        else {
+            console.log("Dex is empty!")
         }
     }
 
-
-    
+    releasePoke(name: string){
+        if (this.#myPC.get(name)){
+            this.#myPC.delete(name);
+            console.log("##########");  
+            console.log(`${name} was released.  Bye ${name}!!!`);
+            console.log("##########");  
+        }
+        else {
+            console.log("##########");  
+            console.log(`You haven't caught a ${name}!!!`);
+            console.log("##########");  
+        }
+    }
 
 
 }

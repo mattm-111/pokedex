@@ -1,11 +1,5 @@
-//import { commandExit } from "./command_exit.js";
-//import { commandHelp } from "./command_help.js";
-//import { commandMap, commandMapb } from "./command_map.js";
-//import { commandShowCached } from "./command_cache.js";
-//import { commandExplore } from "./command_explore.js";
-//import { commandcheckDex, commandcheckMon } from "./command_dex.js"
+
 import { CLICommand } from "./state.js";
-//import { commandCatch } from "./repl_commands.js";
 import {
   commandExit,
   commandHelp,
@@ -16,6 +10,7 @@ import {
   commandCheckDex,
   commandCheckMon,
   commandCatch,
+  commandRelease,
 } from "./repl_commands.js"
 
 export function getCommands(): Record<string, CLICommand> {
@@ -32,33 +27,38 @@ export function getCommands(): Record<string, CLICommand> {
     },
     map: {
       name: "map",
-      description: "lists locations, re-run the command to list the next locations",
+      description: "Lists locations, re-run the command to list the next locations",
       callback: commandMap,
     },
     mapb: {
       name: "mapb",
-      description: "list previous batch of locations",
+      description: "List previous batch of locations",
       callback: commandMapb,
     },
     explore: {
       name: "explore",
-      description: "explore an area and look for not pokemon!",
+      description: "Explore an area and look for not-Pokemon!",
       callback: commandExplore,
     },
     catch: {
       name: "catch",
-      description: "catch a Pokemon!",
+      description: "Catch a not-Pokemon!",
       callback: commandCatch,
     },
     dex: {
       name: "dex",
-      description: "check the pokemon you have caught",
+      description: "Check the not-Pokemon you have caught",
       callback: commandCheckMon,
     },
     inspect: {
       name: "inspect",
-      description: "inspect a pokemon you have caught",
+      description: "Inspect a not-Pokemon you have caught",
       callback: commandCheckDex,
+    },
+    release: {
+      name: "release",
+      description: "Release a not-Pokemon you have caught",
+      callback: commandRelease,
     },
     show_cache: {
       name: "show_cache",
