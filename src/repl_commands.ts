@@ -1,6 +1,8 @@
 import { State } from "./state.js"
-import { Pokemon } from "./pokestore.js";
+import { PokeEntry, Pokemon } from "./pokestore.js";
 import { Location, ShallowLocations } from "./pokeapi.js";
+import { fstat, writeFileSync,  } from "node:fs";
+import * as fs from 'fs/promises';
 
 
 
@@ -204,4 +206,32 @@ export async function commandRelease(state: State, ...args: string[]){
     catch(err ) {
         console.log(`Error while releasing Pokemon: ${err}\n##########`)
     }
+}
+
+export async function commandSave(state: State) {
+    try{
+        state.readLine.pause();
+        const jsonSave = <K, V>(map: Map<K,V>) => {return JSON.stringify([...map])}
+      
+        writeFileSync("./game1.json", jsonSave(state.pokeDex.myPC));
+        console.log("game saved")
+    }
+    catch (err){
+        console.log(`could not save game ${err}`)
+    }
+    state.readLine.resume();
+}
+
+export async function commandLoad(state: State){
+    
+    try {
+        state.readLine.pause();
+        const saveFile: string = await fs.readFile("./game1.json", `utf8`)
+        const mapSave: Map<string, PokeEntry> = new Map(JSON.parse(saveFile))
+        state.pokeDex.loadDex(mapSave)
+    }
+    catch(err){
+        console.log(`unable to load: ${err}`)
+    }
+    state.readLine.resume();
 }

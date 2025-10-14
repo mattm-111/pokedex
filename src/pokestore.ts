@@ -30,7 +30,7 @@ export type Pokemon = {
 }
 
 export class PokeStore{
-    #myPC = new Map<string, PokeEntry>();
+    myPC = new Map<string, PokeEntry>();
     constructor(){}
 
 
@@ -87,21 +87,21 @@ export class PokeStore{
             locCaught: locCaught,
             powerLevel: powerLevel,
         }
-        this.#myPC.set(name,entryStore);
+        this.myPC.set(name,entryStore);
 
     }
 
     recPoke(name:string): PokeEntry | undefined{
         
-            if (this.#myPC.get(name)){
-            return this.#myPC.get(name)
+            if (this.myPC.get(name)){
+            return this.myPC.get(name)
             }
             //else{console.log("unable to fetch Pokemon")}
     }
 
     listPoke(){
-        if (this.#myPC.size !== 0){
-            for (const mons of this.#myPC.keys()) {
+        if (this.myPC.size !== 0){
+            for (const mons of this.myPC.keys()) {
                 console.log(`|--${mons}`);
             }
         }
@@ -111,8 +111,8 @@ export class PokeStore{
     }
 
     releasePoke(name: string){
-        if (this.#myPC.get(name)){
-            this.#myPC.delete(name);
+        if (this.myPC.get(name)){
+            this.myPC.delete(name);
             console.log("##########");  
             console.log(`${name} was released.  Bye ${name}!!!`);
             console.log("##########");  
@@ -122,6 +122,14 @@ export class PokeStore{
             console.log(`You haven't caught a ${name}!!!`);
             console.log("##########");  
         }
+    }
+
+    loadDex(mapfile: Map<string, PokeEntry>){
+        for (const [k, v] of this.myPC.entries()){
+            this.myPC.delete(k)
+        }
+        this.myPC = mapfile;
+
     }
 
 
